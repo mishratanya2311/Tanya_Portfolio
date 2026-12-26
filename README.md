@@ -39,7 +39,7 @@ Explore the portfolio here:
 ## Connect With Me
 
 - **GitHub:** [@mishratanya2311](https://github.com/mishratanya2311)
-- **LinkedIn:** [Tanya Mishra](https://www.linkedin.com/in/kumaritanya140523/)
+- **LinkedIn:** [Tanya](https://www.linkedin.com/in/kumaritanya140523/)
 
 ---
 
