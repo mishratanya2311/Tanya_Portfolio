@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tanya's frontend developer portfolio — BCA graduate, frontend projects, skills and contact information." />
+  <title>Tanya | Portfolio</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e6e9ef;
+      --paper: #ffffff;
+      --soft: #f7f8fa;
+      --accent: #234a78;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 19px; font-weight: 750; letter-spacing: -.04em; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: 13px; color: #475467; }
+    .nav-links a { transition: color .2s ease; }
+    .menu-button { display: none; width: 42px; height: 40px; border: 1px solid var(--line); background: white; padding: 10px; border-radius: 7px; color: var(--ink); cursor: pointer; }
+    .menu-button span { display: block; height: 2px; width: 100%; margin: 4px 0; background: var(--ink); border-radius: 2px; transition: transform .25s ease, opacity .2s ease; }
+    .menu-button[aria-expanded="true"] span:first-child { transform: translateY(6px) rotate(45deg); }
+    .menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-6px) rotate(-45deg); }
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: 104px 0 88px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 88% 20%, rgba(35,74,120,.10), transparent 32%), linear-gradient(135deg, #fff 0%, #fbfcfe 58%, #f3f6fa 100%); }
+    .hero::after { content: ""; position: absolute; z-index: -1; width: 330px; height: 330px; right: max(-115px, calc((100vw - 1250px) / 2)); bottom: -205px; border: 1px solid rgba(35,74,120,.18); border-radius: 50%; box-shadow: 0 0 0 28px rgba(35,74,120,.025), 0 0 0 58px rgba(35,74,120,.02); }
+    .hero .container { animation: rise-in .75s ease both; }
+    .hero-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr); align-items:center; gap:64px; }
+    .hero-copy { min-width:0; }
+    .profile-wrap { justify-self:end; width:min(100%,330px); position:relative; }
+    .profile-wrap::before { content:""; position:absolute; inset:14px -14px -14px 14px; border:1px solid rgba(49,91,134,.24); border-radius:14px; }
+    .profile-photo { position:relative; display:block; width:100%; aspect-ratio:4 / 5; object-fit:cover; object-position:center 30%; border-radius:12px; border:6px solid #fff; box-shadow:0 18px 42px rgba(23,32,51,.13); }
+    .profile-caption { position:absolute; left:-22px; bottom:22px; z-index:1; padding:9px 13px; background:#fff; border:1px solid var(--line); border-radius:7px; color:var(--ink); font-size:11px; font-weight:650; box-shadow:0 8px 20px rgba(23,32,51,.08); }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 15px 0 18px; font-size: clamp(42px, 6vw, 68px); line-height: 1.08; letter-spacing: -.055em; font-weight: 750; }
+    h1::after { content: ""; display: block; width: 76px; height: 4px; margin-top: 24px; border-radius: 5px; background: linear-gradient(90deg, var(--accent), #7da4cf); }
+    .hero p { max-width: 650px; margin: 0; color: var(--muted); font-size: 17px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 6px; font-size: 13px; font-weight: 650; border: 1px solid var(--ink); transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 9px 22px rgba(23,32,51,.12); }
+    .button.primary { color: white; background: var(--ink); }
+    .button.primary:hover { background: var(--accent); border-color: var(--accent); color: white; }
+    .button.secondary { border-color: #d0d5dd; color: var(--ink); }
+    .button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    section { padding: 76px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 72px; }
+    section:nth-of-type(even) { background: #fcfcfd; }
+    .section-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+    .section-number { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+    h2 { margin: 0; font-size: 27px; line-height: 1.2; letter-spacing: -.035em; }
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 54px; }
+    .about-copy { color: #475467; max-width: 680px; margin: 0; }
+    .quick-facts { border-left: 1px solid var(--line); padding-left: 27px; display: grid; gap: 16px; }
+    .fact-label { display: block; color: var(--muted); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; }
+    .fact-value { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill-group, .project-card, .detail-card { border: 1px solid var(--line); border-radius: 8px; background: white; }
+    .skill-group { padding: 21px; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .skill-group:hover { transform: translateY(-5px); border-color: #b8c8da; box-shadow: 0 14px 30px rgba(23,32,51,.07); }
+    .skill-group h3 { margin: 0 0 13px; font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 5px 9px; border-radius: 4px; background: var(--soft); color: #475467; font-size: 12px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .project-card { position: relative; overflow: hidden; padding: 24px; display: flex; flex-direction: column; min-height: 245px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .project-card::before { content: ""; position: absolute; top: 0; left: 0; width: 0; height: 3px; background: linear-gradient(90deg, var(--accent), #8db4df); transition: width .35s ease; }
+    .project-card:hover { transform: translateY(-6px); border-color: #c4d0de; box-shadow: 0 16px 34px rgba(23,32,51,.09); }
+    .project-card:hover::before { width: 100%; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .project-type { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .project-card h3 { margin: 14px 0 8px; font-size: 19px; letter-spacing: -.025em; }
+    .project-card p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .project-card .tags { margin-top: auto; }
+    .project-links { display: flex; gap: 17px; margin-top: 17px; font-size: 12px; font-weight: 650; color: var(--accent); }
+    .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .education-card { padding: 23px; border: 1px solid var(--line); border-radius: 8px; background: #fff; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .education-card:hover, .training-card:hover { transform: translateY(-4px); border-color: #b8c8da; box-shadow: 0 13px 28px rgba(23,32,51,.07); }
+    .education-year { display: inline-block; margin-bottom: 16px; padding: 4px 8px; border-radius: 4px; background: #f1f4f8; color: var(--accent); font-size: 11px; font-weight: 700; }
+    .education-card h3, .training-card h3 { margin: 0 0 7px; font-size: 15px; line-height: 1.4; }
+    .education-card p, .training-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .education-result { display: block; margin-top: 15px; color: var(--accent); font-size: 12px; font-weight: 700; }
+    .training-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .training-card { padding: 23px; border: 1px solid var(--line); border-radius: 8px; background: #fff; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .training-status { display: inline-block; margin-bottom: 13px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .contact-panel { background: linear-gradient(115deg, #f7f8fa, #eef3f8); border: 1px solid var(--line); border-radius: 9px; padding: 30px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-links a { position: relative; }
+    .contact-links a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px; background: currentColor; transition: width .2s ease; }
+    .contact-links a:hover::after { width: 100%; }
+    .contact-panel h3 { margin: 0 0 5px; font-size: 20px; }
+    .contact-panel p { margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; font-weight: 650; color: var(--accent); }
+    footer { padding: 24px 0; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 760px) {
+      .nav { min-height: 62px; }
+      .nav-links { display: none; position: absolute; top: 61px; left: 0; right: 0; padding: 16px 22px 20px; background: rgba(255,255,255,.98); border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px rgba(23,32,51,.07); flex-direction: column; align-items: flex-start; gap: 13px; }
+      .nav-links.open { display: flex; }
+      .menu-button { display: inline-block; }
+      .hero { padding: 75px 0 65px; }
+      .hero-layout { grid-template-columns:1fr; gap:36px; }
+      .profile-wrap { justify-self:start; width:min(72%,280px); margin:0 auto 8px; }
+      .profile-caption { left:-12px; }
+      section { padding: 58px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .quick-facts { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr; }
+      .education-grid, .training-list { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .hero p { font-size: 15px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .quick-facts { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; gap: 5px; }
+    }
+
+    /* Refined visual polish */
+    :root { --accent:#315b86; --soft:#f4f7fb; --line:#e3e8ef; }
+    ::selection { background:#dce8f5; color:#172033; }
+    .brand { letter-spacing:-.055em; }
+    .nav-links a { position:relative; padding:8px 0; }
+    .nav-links a::after { content:""; position:absolute; left:0; bottom:2px; width:0; height:2px; background:var(--accent); transition:width .22s ease; }
+    .nav-links a:hover::after { width:100%; }
+    .hero { background:radial-gradient(circle at 86% 22%, rgba(49,91,134,.11), transparent 26%), linear-gradient(135deg,#fff 0%,#fbfcfe 58%,#f1f5f9 100%); }
+    .hero::before { content:""; position:absolute; z-index:-1; top:54px; right:12%; width:90px; height:90px; border:1px solid rgba(49,91,134,.13); border-radius:18px; transform:rotate(18deg); }
+    h1 { letter-spacing:-.065em; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; }
+    .eyebrow::before { content:""; width:25px; height:2px; background:var(--accent); }
+    .section-head { margin-bottom:34px; }
+    .section-number { min-width:27px; }
+    .skill-group, .project-card, .education-card, .training-card { border-radius:11px; }
+    .skill-group { background:linear-gradient(150deg,#fff,#fbfcfe); }
+    .tag { border:1px solid #edf0f4; background:#f6f8fb; }
+    .project-card { background:linear-gradient(155deg,#fff 0%,#fff 72%,#f8fafd 100%); }
+    .project-card h3 { transition:color .2s ease; }
+    .project-card:hover h3 { color:var(--accent); }
+    .education-card, .training-card { box-shadow:0 2px 8px rgba(23,32,51,.025); }
+    .education-year { border:1px solid #e6edf5; }
+    .contact-panel { border-radius:12px; background:linear-gradient(120deg,#f8fafc,#edf3f9); box-shadow:0 12px 30px rgba(23,32,51,.045); }
+    footer { background:#fbfcfd; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">TANYA<span style="color:#234a78">.</span></a>
+      <button class="menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#training">Training</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">BCA Graduate · Aspiring Frontend Developer</div>
+          <h1>Hi, I'm Tanya.<br />I build for the web.</h1>
+          <p>I'm a BCA graduate focused on frontend development. I enjoy building responsive websites and creating clear, user-friendly interfaces with HTML, CSS and JavaScript.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">View Projects</a>
+            <a class="button secondary" href="mailto:tanya23.work@gmail.com?subject=Let's%20connect">Get in Touch</a>
+          </div>
+        </div>
+        <div class="profile-wrap">
+          <img src="profile-photo.png" alt="TANYA" class="profile-photo"
+          <span class="profile-caption">Tanya · Aspiring Frontend Developer</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><span class="section-number">01</span><h2>About Me</h2></div>
+        <div class="about-grid">
+          <p class="about-copy">I am a BCA graduate from Sarala Birla University, Ranchi, with an interest in web development. I enjoy creating simple, responsive websites using HTML, CSS and JavaScript. I am eager to learn, improve my skills and gain practical experience in a professional environment.</p>
+          <div class="quick-facts">
+            <div><span class="fact-label">Education</span><span class="fact-value">Bachelor of Computer Applications</span></div>
+            <div><span class="fact-label">University</span><span class="fact-value">Sarala Birla University</span></div>
+            <div><span class="fact-label">CGPA</span><span class="fact-value">8.25 / 10</span></div>
+            <div><span class="fact-label">Location</span><span class="fact-value">Ranchi, India</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><span class="section-number">02</span><h2>Technical Skills</h2></div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend Foundations</h3>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript Fundamentals</span>
+              <span class="tag">Responsive Design</span>
+            </div>
+            <p style="margin:12px 0 0;color:#667085;font-size:12px;">Building and practising responsive web pages and interactive UI elements.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Framework</h3>
+            <div class="tags">
+              <span class="tag">React.js · Beginner</span>
+            </div>
+            <p style="margin:12px 0 0;color:#667085;font-size:12px;">Basic familiarity with React. Currently strengthening the fundamentals through learning and practice.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Development Tools</h3>
+            <div class="tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">VS Code</span>
+            </div>
+            <p style="margin:12px 0 0;color:#667085;font-size:12px;">Used for coding, version control and managing project work.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><span class="section-number">03</span><h2>Selected Projects</h2></div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top"><span class="project-type">Academic · Major Project</span></div>
+            <h3>ResumeForge</h3>
+            <p>A placement preparation platform prototype bringing together a resume builder, ATS checker, mock interview and aptitude test features, with responsive student dashboard interfaces.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+            <div class="project-links"><a href="https://github.com/mishratanya2311/ResumeForge" target="_blank" rel="noreferrer">View Project ↗</a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="project-type">Web Application</span></div>
+            <h3>Movie Recommendation System</h3>
+            <p>A movie discovery application with search and detail views, using the TMDB API to display movie posters, ratings and descriptions dynamically.</p>
+            <div class="tags"><span class="tag">React.js</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">TMDB API</span></div>
+            <div class="project-links"><a href="https://github.com/mishratanya2311/movie-ui" target="_blank" rel="noreferrer">View Project ↗</a></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="project-type">Frontend Website</span></div>
+            <h3>Spice Trails Ranchi</h3>
+            <p>A responsive restaurant website featuring menu and service information, with interactive elements and layouts designed to provide a straightforward browsing experience.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+            <div class="project-links"><a href="https://github.com/mishratanya2311/spice-trails-ranchi" target="_blank" rel="noreferrer">View Project ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head"><span class="section-number">04</span><h2>Education</h2></div>
+        <div class="education-grid">
+          <article class="education-card"><span class="education-year">2023 – 2026</span><h3>Bachelor of Computer Applications (BCA)</h3><p>Sarala Birla University, Ranchi</p><span class="education-result">CGPA: 8.25 / 10</span></article>
+          <article class="education-card"><span class="education-year">2021 – 2023</span><h3>Intermediate · Class XII</h3><p>St. Xavier's College, Ranchi</p><span class="education-result">72.2%</span></article>
+          <article class="education-card"><span class="education-year">2019 – 2021</span><h3>Matriculation · Class X</h3><p>Project +2 High School, Bariyatu</p><span class="education-result">83.40%</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="training">
+      <div class="container">
+        <div class="section-head"><span class="section-number">05</span><h2>Training & Certifications</h2></div>
+        <div class="training-list">
+          <article class="training-card"><span class="training-status">Ongoing</span><h3>Job-Ready Web Development & DSA Program</h3><p>Sheryians Coding School</p><p style="margin-top:10px">Frontend development, DSA fundamentals and aptitude.</p></article>
+          <article class="training-card"><span class="training-status">Completed</span><h3>Introduction to Front-End Development</h3><p>SkillUp</p><p style="margin-top:10px">HTML5, CSS3, JavaScript and responsive design fundamentals.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><span class="section-number">06</span><h2>Contact</h2></div>
+        <div class="contact-panel">
+          <div>
+            <h3>Let's connect.</h3>
+            <p>Have an opportunity, a project, or just want to connect? Feel free to reach out.</p>
+            <div class="contact-links" style="margin-top:20px">
+              <a href="mailto:tanya23.work@gmail.com">tanya23.work@gmail.com ↗</a>
+              <a href="https://www.linkedin.com/in/kumaritanya140523" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="https://github.com/mishratanya2311" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+          <a class="button" href="mailto:tanya23.work@gmail.com?subject=Let's%20connect">Send Me an Email <span aria-hidden="true">↗</span></a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Tanya. All rights reserved.</span><span>Designed with clarity and purpose.</span></div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
